@@ -1,4 +1,4 @@
-# 🌍 Travel Explorer Website
+# Travel Explorer Website
 
 ### 🏗 Developed by **Aman Pandey** — *IBM Internship Project*
 
