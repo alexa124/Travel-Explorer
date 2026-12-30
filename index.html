@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Travel Explorer — Discover India, Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Travel Explorer home">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <span>Travel <em>Explorer</em></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" data-i18n="home">Home</a>
+      <a href="#destinations" data-i18n="destinations">Destinations</a>
+      <a href="#surprise">Surprise</a>
+      <a href="#planner">Planner</a>
+      <a href="#buddies">Buddies</a>
+      <a href="#festivals">Festivals</a>
+      <a href="#compare" data-i18n="compare">Compare</a>
+      <a href="#why" data-i18n="why">Why Explorer</a>
+      <button type="button" class="login-btn" id="authNavBtn">Login</button>
+      <span class="user-chip" id="userChip">
+        <span class="avatar" id="userAvatar" aria-hidden="true">A</span>
+        <span class="uname" id="userName"></span>
+        <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-bg"><img src="images/hero-1.jpg" alt="Taj Mahal at sunrise in Agra, wrapped in morning mist"></div>
+  <div class="wrap hero-inner">
+    <span class="kicker" data-i18n="kicker">✦ Live weather · Real maps · Smart tips</span>
+    <h1 data-i18n="heroTitle">Where to <em>next</em>, traveller?</h1>
+    <p class="sub" data-i18n="heroSub">Live weather, routes, stays, veg &amp; non-veg food, events, buddies, and a full trip toolkit — for any Indian destination.</p>
+    <div class="searchbox">
+      <form class="search-form" id="searchForm" autocomplete="off">
+        <label class="field">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <input id="searchInput" type="text" placeholder="Try Darjeeling, Goa, Leh, Kochi…" aria-label="Search a destination" role="combobox" aria-expanded="false" aria-controls="suggestions">
+        </label>
+        <button class="mic-btn" id="voiceBtn" type="button" aria-label="Search by voice" title="Search by voice">🎙️</button>
+        <button class="explore-btn" id="exploreBtn" type="submit">
+          <span id="exploreLabel">Explore</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <div class="suggestions" id="suggestions" role="listbox"></div>
+    </div>
+    <div class="chips" id="quickChips"><span data-i18n="popular">Popular:</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section aria-label="Recent searches" style="padding-top:34px">
+    <div class="recent-card">
+      <div class="recent-top">
+        <h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg> <span data-i18n="recent">Recent Searches</span></h3>
+        <button class="clear-btn" id="clearRecent" type="button" hidden data-i18n="clearAll">Clear all</button>
+      </div>
+      <div id="recentArea"><p class="recent-empty">No searches yet.</p></div>
+    </div>
+  </section>
+
+  <div class="status" id="statusArea" aria-live="polite"></div>
+  <section id="result" aria-label="Destination result"></section>
+
+  <section id="destinations">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="destTitle">Popular <em>Destinations</em></h2>
+        <p data-i18n="destSub">75 places across India. Search, filter by mood, tap a card.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter destinations by category">
+        <button type="button" data-cat="All" class="active" data-i18n="fAll">All</button>
+        <button type="button" data-cat="Mountains" data-i18n="fMountains">🏔 Mountains</button>
+        <button type="button" data-cat="Beaches" data-i18n="fBeaches">🏖 Beaches</button>
+        <button type="button" data-cat="Heritage" data-i18n="fHeritage">🏛 Heritage</button>
+        <button type="button" data-cat="Spiritual" data-i18n="fSpiritual">🛕 Spiritual</button>
+        <button type="button" data-cat="Favourites" data-i18n="fFavourites">♥ Favourites</button>
+      </div>
+    </div>
+    <div class="origin-bar" id="originBar"></div>
+    <datalist id="originCities"></datalist>
+    <div class="dest-search">
+      <label class="dest-search-field"><span aria-hidden="true">🔎</span>
+        <input type="search" id="destSearch" placeholder="Search 75 destinations — try Darjeeling, Kochi, Leh…" aria-label="Search destinations">
+      </label>
+      <span class="dest-count" id="destCount" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="cardGrid"></div>
+    <div class="show-more-row" id="cardMore"></div>
+  </section>
+
+
+  <section id="surprise">
+    <div class="sec-head">
+      <div>
+        <h2>Surprise <em>Me</em></h2>
+        <p>Set your budget, days, travellers, and mood. We pick three places that fit.</p>
+      </div>
+    </div>
+    <div class="panel"><div id="surpriseApp"></div></div>
+  </section>
+
+  <section id="planner">
+    <div class="sec-head">
+      <div>
+        <h2>Smart <em>Planner</em></h2>
+        <p>Days, budget, mood, travellers — get a ready day-by-day plan. Rule-based, from our destination data.</p>
+      </div>
+    </div>
+    <div class="rewards-strip" id="rewardsStrip"></div>
+    <div class="panel"><div id="plannerApp"></div></div>
+    <div class="panel wide-panel"><div id="multiCityApp"></div></div>
+  </section>
+
+  <section id="buddies">
+    <div class="sec-head">
+      <div>
+        <h2>Find a <em>Travel Buddy</em></h2>
+        <p>Post your trip, match with travellers heading to the same place, chat, and share a taxi or hotel.</p>
+      </div>
+    </div>
+    <div id="buddyApp"></div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="compareTitle">Compare <em>Two Places</em></h2>
+        <p data-i18n="compareSub">Live weather, season, budget and distance — side by side.</p>
+      </div>
+    </div>
+    <div class="compare-pickers">
+      <label><span data-i18n="placeA">First place</span><select id="compareA" aria-label="First destination to compare"></select></label>
+      <div class="compare-vs" aria-hidden="true">VS</div>
+      <label><span data-i18n="placeB">Second place</span><select id="compareB" aria-label="Second destination to compare"></select></label>
+      <label class="compare-trav"><span>Travellers</span><select id="compareTrav" aria-label="Number of travellers for budget comparison">
+        <option value="1" selected>1 traveller</option><option value="2">2 travellers</option><option value="3">3 travellers</option><option value="4">4 travellers</option><option value="5">5 travellers</option><option value="6">6 travellers</option>
+      </select></label>
+    </div>
+    <div class="compare-grid" id="compareGrid" aria-live="polite"></div>
+  </section>
+
+  <section id="festivals">
+    <div class="sec-head">
+      <div>
+        <h2>Festival <em>Calendar</em></h2>
+        <p>Major festivals across India by month. Tap one to explore that destination. Typical timing — exact dates change yearly.</p>
+      </div>
+    </div>
+    <div id="festivalApp"></div>
+  </section>
+
+  <section id="bucket">
+    <div class="sec-head">
+      <div>
+        <h2>India <em>Bucket List</em></h2>
+        <p>Mark the places you have visited and watch your India map fill up.</p>
+      </div>
+    </div>
+    <div class="panel"><div id="bucketApp"></div></div>
+    <div class="duo-grid">
+      <div class="panel"><div id="visaApp"></div></div>
+      <div class="panel"><div id="insuranceApp"></div></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="whyTitle">Why <em>Travel Explorer?</em></h2>
+        <p data-i18n="whySub">Real data for smarter trips.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 1 0-.42-8.98 6 6 0 1 0-11.2 2.2A4 4 0 0 0 6.5 19Z"/></svg></div>
+        <h3>Live Weather</h3>
+        <p>Current conditions plus a 3-day forecast, via Open-Meteo.</p>
+      </div>
+      <div class="why">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Interactive Maps</h3>
+        <p>Zoomable OpenStreetMap for every destination, with directions.</p>
+      </div>
+      <div class="why">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></div>
+        <h3>Smart Recommendations</h3>
+        <p>Go / no-go advice based on live conditions.</p>
+      </div>
+      <div class="why">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+        <h3>Search Anywhere</h3>
+        <p>75 destinations built in — and any other town or city works too, with live weather and map.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div class="ar-overlay" id="arOverlay">
+  <div class="ar-card" role="dialog" aria-modal="true" aria-labelledby="arTitle">
+    <div class="ar-head"><h3 id="arTitle">AR Preview</h3>
+      <button type="button" class="ar-close" id="arClose" aria-label="Close AR preview">✕</button></div>
+    <div class="ar-pan" id="arPan"></div>
+    <p class="ar-foot">Drag or scroll sideways to look around. This is a photo panorama, not real AR.</p>
+  </div>
+</div>
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-head">
+      <button type="button" class="auth-close" id="authClose" aria-label="Close login">✕</button>
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <h2 id="authTitle">Welcome back, traveller</h2>
+      <p id="authSubtitle">Your favourites and recent searches, together.</p>
+    </div>
+    <div class="auth-body">
+      <div class="auth-tabs" role="tablist" aria-label="Login or sign up">
+        <button type="button" id="tabLogin" class="active" aria-pressed="true">Login</button>
+        <button type="button" id="tabSignup" aria-pressed="false">Sign Up</button>
+      </div>
+      <p class="demo-note">Your details stay on this page only and are never sent anywhere.</p>
+      <form id="authForm" novalidate>
+        <div class="auth-field" id="nameWrap" hidden>
+          <label for="authName" id="authNameLabel">Your name</label>
+          <input id="authName" type="text" autocomplete="name" placeholder="e.g. Aman Pandey">
+        </div>
+        <div class="auth-field">
+          <label for="authEmail" id="authEmailLabel">Email</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="auth-field">
+          <label for="authPassword" id="authPasswordLabel">Password</label>
+          <div class="pw-wrap">
+            <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="auth-row">
+          <label class="remember"><input type="checkbox" id="authRemember"> <span id="rememberLabel">Remember me (this session only)</span></label>
+        </div>
+        <div class="auth-error" id="authError" role="alert" aria-live="polite"></div>
+        <button type="submit" class="auth-submit" id="authSubmit">Login</button>
+      </form>
+      <div class="auth-or" id="authOr">or</div>
+      <button type="button" class="guest-btn" id="guestBtn">Continue as guest</button>
+      <p class="auth-small" id="authSmall">Refresh clears everything.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo">Travel <em>Explorer</em></div>
+    <p>Live weather, real maps and practical trip planning for India.</p>
+    <div class="flinks">
+      <a href="https://github.com/alexa124/Travel-Explorer" target="_blank" rel="noopener">
+        View on GitHub
+      </a>
+      <a href="#destinations">Explore Destinations</a>
+    </div>
+    <p class="credit">Created by Aman Pandey | IBM Internship Project</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
